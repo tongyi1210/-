@@ -1,0 +1,17 @@
+{
+  "name": "dongcai-campus-circle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deployable campus sharing community with web and WeChat Mini Program clients, powered by Node.js, SQLite, SSE and WebSocket.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test",
+    "check": "node --check server/index.js && node --check public/app.js"
+  }
+}

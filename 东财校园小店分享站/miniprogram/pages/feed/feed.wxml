@@ -1,0 +1,82 @@
+<view class="feed-page">
+  <view class="topbar">
+    <view class="brand-block">
+      <view class="brand-mark">冬</view>
+      <view class="brand-copy">
+        <text class="brand-title">冬菜集</text>
+        <text class="brand-date">{{todayText}}</text>
+      </view>
+    </view>
+
+    <view class="topbar-right">
+      <view class="online-pill">
+        <view class="presence-dot {{isLive ? 'is-live' : ''}}"></view>
+        <text>{{onlineCount}} 在线</text>
+      </view>
+      <button class="account-button" hover-class="account-button--pressed" bindtap="onTapAccount">
+        <avatar wx:if="{{user}}" user="{{user}}" size="small" />
+        <text wx:if="{{!user}}" class="account-login">登录</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="feed-heading">
+    <text class="feed-title">校园此刻</text>
+    <text class="feed-subtitle">公开分享，按最新时间抵达</text>
+  </view>
+
+  <view class="feed-list" wx:if="{{posts.length}}">
+    <post-card
+      wx:for="{{posts}}"
+      wx:key="id"
+      post="{{item}}"
+      bindlike="onLike"
+      bindcomment="onComment"
+    />
+  </view>
+
+  <view class="feed-skeleton" wx:if="{{initialLoading && !posts.length}}">
+    <view class="skeleton-card" wx:for="{{skeletonItems}}" wx:key="*this">
+      <view class="skeleton-row">
+        <view class="skeleton-avatar"></view>
+        <view class="skeleton-lines">
+          <view class="skeleton-line skeleton-line--short"></view>
+          <view class="skeleton-line skeleton-line--tiny"></view>
+        </view>
+      </view>
+      <view class="skeleton-line"></view>
+      <view class="skeleton-line skeleton-line--medium"></view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!initialLoading && !posts.length && !loadError}}">
+    <view class="empty-state__mark">芽</view>
+    <text class="empty-title">这里还很安静</text>
+    <text class="empty-copy">成为第一个留下校园此刻的人。</text>
+  </view>
+
+  <view class="load-error" wx:if="{{loadError && !posts.length}}">
+    <text>{{loadError}}</text>
+    <button class="text-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <view class="loading-line" wx:if="{{loadingMore}}">
+    <view class="loading-dot"></view>
+    <view class="loading-dot"></view>
+    <view class="loading-dot"></view>
+    <text>正在读取更早的分享</text>
+  </view>
+
+  <view class="feed-end" wx:if="{{posts.length && !hasMore}}">
+    已经看见此刻的全部分享
+  </view>
+
+  <view class="bottom-space safe-bottom"></view>
+
+  <view class="composer-bar safe-bottom">
+    <button class="compose-button" hover-class="compose-button--pressed" bindtap="openComposer">
+      <text class="compose-plus">＋</text>
+      <text>分享此刻</text>
+    </button>
+  </view>
+</view>

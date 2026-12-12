@@ -1,0 +1,94 @@
+<view class="detail-page">
+  <view class="detail-loading" wx:if="{{loading}}">
+    <view class="skeleton-card">
+      <view class="skeleton-row">
+        <view class="skeleton-avatar"></view>
+        <view class="skeleton-author"></view>
+      </view>
+      <view class="skeleton-line"></view>
+      <view class="skeleton-line skeleton-line--medium"></view>
+    </view>
+  </view>
+
+  <view class="load-error" wx:if="{{!loading && loadError}}">
+    <text>{{loadError}}</text>
+    <button class="text-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <block wx:if="{{post}}">
+    <post-card
+      post="{{post}}"
+      detail="{{true}}"
+      bindlike="onLike"
+      bindcomment="onCommentTap"
+    />
+
+    <view class="comment-section">
+      <view class="comment-section-heading">
+        <text class="comment-section-title">回应</text>
+        <text class="comment-total">{{post.commentCount}}</text>
+      </view>
+
+      <button
+        class="earlier-button"
+        wx:if="{{commentsHasMore}}"
+        loading="{{loadingEarlier}}"
+        bindtap="loadEarlier"
+      >
+        查看更早的评论
+      </button>
+
+      <view class="comment-list" wx:if="{{comments.length}}">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+          <avatar user="{{item.author}}" size="medium" />
+          <view class="comment-main">
+            <view class="comment-meta">
+              <text class="comment-name">{{item.author.username}}</text>
+              <text class="comment-time">{{item.timeText}}</text>
+            </view>
+            <text class="comment-body" user-select>{{item.body}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="comments-empty" wx:if="{{!comments.length && !loading}}">
+        还没有回应，来留下第一句话。
+      </view>
+    </view>
+  </block>
+
+  <view class="detail-spacer safe-bottom"></view>
+
+  <view class="comment-bar safe-bottom" wx:if="{{post && authReady}}">
+    <button
+      class="login-to-comment"
+      wx:if="{{!user}}"
+      bindtap="openAuth"
+    >
+      登录后参与讨论
+    </button>
+    <view class="comment-editor" wx:else>
+      <input
+        class="comment-input"
+        value="{{commentBody}}"
+        bindinput="onCommentInput"
+        bindconfirm="submitComment"
+        focus="{{inputFocused}}"
+        maxlength="500"
+        confirm-type="send"
+        cursor-spacing="24"
+        adjust-position
+        placeholder="写下你的回应…"
+        placeholder-class="comment-placeholder"
+      />
+      <button
+        class="send-button"
+        disabled="{{sendingComment || !commentBody}}"
+        loading="{{sendingComment}}"
+        bindtap="submitComment"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+</view>

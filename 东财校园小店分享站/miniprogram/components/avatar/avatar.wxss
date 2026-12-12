@@ -1,0 +1,31 @@
+.avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2rpx solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: 0 3rpx 10rpx rgba(25, 45, 35, 0.13);
+}
+
+.avatar--small {
+  width: 50rpx;
+  height: 50rpx;
+  font-size: 22rpx;
+}
+
+.avatar--medium {
+  width: 76rpx;
+  height: 76rpx;
+  font-size: 30rpx;
+}
+
+.avatar--large {
+  width: 112rpx;
+  height: 112rpx;
+  font-size: 42rpx;
+}

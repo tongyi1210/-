@@ -1,0 +1,23 @@
+{
+  "__usePrivacyCheck__": true,
+  "pages": [
+    "pages/feed/feed",
+    "pages/auth/auth",
+    "pages/compose/compose",
+    "pages/post/post"
+  ],
+  "window": {
+    "navigationBarTitleText": "冬菜集",
+    "navigationBarBackgroundColor": "#f4f5f0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f5f0",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "avatar": "/components/avatar/avatar",
+    "post-card": "/components/post-card/post-card"
+  }
+}

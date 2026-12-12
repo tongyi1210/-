@@ -1,0 +1,267 @@
+.compose-page {
+  min-height: 100vh;
+  padding: 26rpx 24rpx 0;
+  background: #f4f5f0;
+}
+
+.compose-header {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 0 4rpx 22rpx;
+}
+
+.compose-author {
+  display: flex;
+  flex-direction: column;
+}
+
+.compose-author-name {
+  color: #1a2720;
+  font-size: 29rpx;
+  font-weight: 650;
+}
+
+.compose-visibility {
+  margin-top: 2rpx;
+  color: #849087;
+  font-size: 21rpx;
+}
+
+.editor {
+  padding: 26rpx 28rpx 20rpx;
+  border: 1rpx solid #dde3db;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 25rpx rgba(37, 54, 44, 0.045);
+}
+
+.title-input {
+  width: 100%;
+  height: 68rpx;
+  color: #18231d;
+  font-size: 34rpx;
+  font-weight: 650;
+}
+
+.editor-divider {
+  height: 1rpx;
+  margin: 16rpx 0 20rpx;
+  background: #edf0eb;
+}
+
+.body-input {
+  width: 100%;
+  min-height: 330rpx;
+  color: #344139;
+  font-size: 29rpx;
+  line-height: 1.72;
+}
+
+.editor-placeholder {
+  color: #a0a9a3;
+}
+
+.body-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 18rpx;
+  color: #8c9690;
+  font-size: 21rpx;
+}
+
+.counter.is-over {
+  color: #b44f3d;
+}
+
+.image-section {
+  margin-top: 20rpx;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.preview-tile,
+.processing-tile {
+  position: relative;
+  overflow: hidden;
+  height: 210rpx;
+  border-radius: 12rpx;
+  background: #e8ece6;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+}
+
+.remove-image {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: rgba(20, 31, 25, 0.72);
+  color: #fff;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+.processing-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10rpx;
+  color: #718078;
+  font-size: 21rpx;
+}
+
+.processing-ring {
+  width: 36rpx;
+  height: 36rpx;
+  border: 4rpx solid #ced8d1;
+  border-top-color: #1d6a53;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.add-image-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  width: 100%;
+  height: 82rpx;
+  margin-top: 16rpx;
+  border: 1rpx dashed #cdd6cd;
+  border-radius: 14rpx;
+  background: #fafbf8;
+  color: #456255;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.add-image-button--pressed {
+  background: #f0f4ef;
+}
+
+.add-image-button[disabled] {
+  color: #a3aca6;
+  background: #f6f7f4;
+}
+
+.add-image-icon {
+  margin-top: -2rpx;
+  font-size: 34rpx;
+  font-weight: 400;
+}
+
+.compose-error {
+  margin-top: 18rpx;
+  padding: 17rpx 19rpx;
+  border-radius: 10rpx;
+  background: #fbf0ed;
+  color: #a84735;
+  font-size: 23rpx;
+  line-height: 1.55;
+}
+
+.publish-spacer {
+  height: 150rpx;
+}
+
+.publish-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  padding: 16rpx 24rpx;
+  border-top: 1rpx solid #dce2da;
+  background: rgba(250, 251, 248, 0.97);
+}
+
+.privacy-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 36rpx 24rpx calc(36rpx + env(safe-area-inset-bottom));
+  background: rgba(17, 26, 21, 0.46);
+}
+
+.privacy-dialog {
+  width: 100%;
+  max-width: 680rpx;
+  padding: 32rpx 28rpx 22rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  box-shadow: 0 24rpx 70rpx rgba(16, 28, 21, 0.2);
+}
+
+.privacy-title {
+  display: block;
+  color: #17231c;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.privacy-copy {
+  display: block;
+  margin-top: 14rpx;
+  color: #657169;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.privacy-primary,
+.privacy-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 84rpx;
+  margin-top: 24rpx;
+  border-radius: 14rpx;
+  font-size: 27rpx;
+  font-weight: 650;
+}
+
+.privacy-primary {
+  background: #1d6a53;
+  color: #fff;
+}
+
+.privacy-secondary {
+  margin-top: 12rpx;
+  background: #f1f4ef;
+  color: #526158;
+}
+
+.privacy-link {
+  display: block;
+  width: 100%;
+  margin-top: 10rpx;
+  color: #66756c;
+  font-size: 22rpx;
+  line-height: 56rpx;
+  text-align: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f2f5f1">
+    <meta
+      name="description"
+      content="冬菜集，东财校园里的实时分享社区。"
+    >
+    <title>冬菜集 · 东财校园分享</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#feed">跳到最新分享</a>
+
+    <svg class="icon-library" aria-hidden="true">
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+      </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.7 9.7 0 0 1-4-.9L3 21l1.8-4.7A8.4 8.4 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.5 8.4 8.4 0 0 1 9 8.5Z"></path>
+      </symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        <circle cx="8.5" cy="9" r="1.5"></circle>
+        <path d="m21 15-4.5-4.5L7 20"></path>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"></path>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="m18 6-12 12M6 6l12 12"></path>
+      </symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24">
+        <path d="m22 2-7 20-4-9-9-4Z"></path>
+        <path d="M22 2 11 13"></path>
+      </symbol>
+      <symbol id="icon-logout" viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <path d="m16 17 5-5-5-5M21 12H9"></path>
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path>
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="m18 15-6-6-6 6"></path>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"></path>
+        <path d="M21 3v5h-5"></path>
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M5 21a7 7 0 0 1 14 0"></path>
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="m12 3-1.3 4.2a5.8 5.8 0 0 1-3.7 3.7L3 12l4 1.3a5.8 5.8 0 0 1 3.7 3.7L12 21l1.3-4.2a5.8 5.8 0 0 1 3.7-3.7L21 12l-4-1.3a5.8 5.8 0 0 1-3.7-3.7Z"></path>
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 8v5M12 17h.01"></path>
+      </symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="冬菜集首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M8.2 7.8h15.6a3.2 3.2 0 0 1 3.2 3.2v10.2a3.2 3.2 0 0 1-3.2 3.2h-8.2L9.4 28v-3.6H8.2A3.2 3.2 0 0 1 5 21.2V11a3.2 3.2 0 0 1 3.2-3.2Z"></path>
+              <path d="M11 14.2c2.4-2.4 6.4-2.4 8.8 0M12.6 18.1h6.8"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>冬菜集</strong>
+            <span>DUFE CAMPUS</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="live-state" id="liveState" aria-live="polite">
+            <span class="live-dot"></span>
+            <span id="liveText">正在连接</span>
+          </div>
+          <div class="online-pill" title="当前在线人数">
+            <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>
+            <span><strong data-online-count>--</strong> 人在线</span>
+          </div>
+
+          <button class="login-button" id="loginButton" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+            <span>登录</span>
+          </button>
+
+          <div class="user-menu" id="userMenu" hidden>
+            <button
+              class="user-menu-trigger"
+              id="userMenuButton"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <span class="avatar avatar-small" id="headerAvatar"></span>
+              <span id="headerUsername"></span>
+              <svg class="icon icon-small" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+            </button>
+            <div class="user-dropdown" id="userDropdown" role="menu" hidden>
+              <div class="user-dropdown-heading">
+                <span class="avatar avatar-small" id="dropdownAvatar"></span>
+                <div>
+                  <strong id="dropdownUsername"></strong>
+                  <span>已安全登录</span>
+                </div>
+              </div>
+              <button id="logoutButton" type="button" role="menuitem">
+                <svg class="icon" aria-hidden="true"><use href="#icon-logout"></use></svg>
+                <span>安全退出</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-layout">
+      <aside class="rail rail-left" aria-label="社区介绍">
+        <div class="rail-sticky">
+          <p class="eyebrow">DUFE / CAMPUS CIRCLE</p>
+          <h1>把今天，<br>留在这里。</h1>
+          <p class="rail-intro">
+            东财校园里正在发生的片刻、心事与发现。有人经过，也有人认真听见。
+          </p>
+          <button class="primary-button rail-compose" id="railCompose" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            <span>写一条分享</span>
+          </button>
+          <div class="date-block">
+            <span class="date-line"></span>
+            <div>
+              <span>今天</span>
+              <strong id="todayDate"></strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="feed-column" aria-labelledby="feedHeading">
+        <header class="feed-header">
+          <div>
+            <p class="eyebrow">此刻 · 校园</p>
+            <h2 id="feedHeading">最新分享</h2>
+          </div>
+          <button class="primary-button desktop-compose" id="desktopCompose" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            <span>发布</span>
+          </button>
+        </header>
+
+        <div class="feed" id="feed" aria-live="polite" aria-busy="true">
+          <article class="post-card skeleton-card" aria-hidden="true">
+            <div class="skeleton-row">
+              <span class="skeleton skeleton-avatar"></span>
+              <span class="skeleton skeleton-line skeleton-line-short"></span>
+            </div>
+            <span class="skeleton skeleton-title"></span>
+            <span class="skeleton skeleton-line"></span>
+            <span class="skeleton skeleton-line"></span>
+            <span class="skeleton skeleton-line skeleton-line-medium"></span>
+            <span class="skeleton skeleton-image"></span>
+          </article>
+          <article class="post-card skeleton-card" aria-hidden="true">
+            <div class="skeleton-row">
+              <span class="skeleton skeleton-avatar"></span>
+              <span class="skeleton skeleton-line skeleton-line-short"></span>
+            </div>
+            <span class="skeleton skeleton-line"></span>
+            <span class="skeleton skeleton-line skeleton-line-medium"></span>
+          </article>
+        </div>
+
+        <div class="feed-status" id="feedStatus" hidden>
+          <span id="feedStatusText"></span>
+          <button class="text-button" id="feedRetry" type="button" hidden>
+            <svg class="icon icon-small" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            重新加载
+          </button>
+        </div>
+
+        <div id="feedSentinel" class="feed-sentinel" aria-hidden="true"></div>
+      </section>
+
+      <aside class="rail rail-right" aria-label="实时状态">
+        <div class="rail-sticky">
+          <section class="presence-panel">
+            <div class="presence-icon">
+              <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+            </div>
+            <p class="eyebrow">LIVE PRESENCE</p>
+            <strong class="presence-number" data-online-count>--</strong>
+            <p>让校园里的灯，此刻亮着</p>
+            <div class="signal-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </section>
+          <div class="quiet-note">
+            <span class="quiet-note-line"></span>
+            <p>深夜适合想很多事，也适合认真听别人说。</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <button class="fab" id="mobileCompose" type="button" aria-label="发布分享">
+      <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+    </button>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+    </button>
+
+    <dialog class="modal auth-modal" id="authDialog" aria-labelledby="authTitle">
+      <div class="modal-surface auth-surface">
+        <button class="icon-button modal-close" data-close-dialog="authDialog" type="button" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+        <div class="auth-heading">
+          <span class="brand-mark brand-mark-large" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M8.2 7.8h15.6a3.2 3.2 0 0 1 3.2 3.2v10.2a3.2 3.2 0 0 1-3.2 3.2h-8.2L9.4 28v-3.6H8.2A3.2 3.2 0 0 1 5 21.2V11a3.2 3.2 0 0 1 3.2-3.2Z"></path>
+              <path d="M11 14.2c2.4-2.4 6.4-2.4 8.8 0M12.6 18.1h6.8"></path>
+            </svg>
+          </span>
+          <p class="eyebrow">WELCOME TO DONGCAI</p>
+          <h2 id="authTitle">回到冬菜集</h2>
+          <p id="authSubtitle">登录后，继续参与校园里的此刻。</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+          <button class="auth-tab is-active" id="loginTab" data-auth-view="login" type="button" role="tab" aria-selected="true">
+            登录
+          </button>
+          <button class="auth-tab" id="registerTab" data-auth-view="register" type="button" role="tab" aria-selected="false">
+            注册
+          </button>
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <label class="field">
+            <span>冬菜号</span>
+            <input
+              id="loginStudentId"
+              name="studentId"
+              type="text"
+              autocomplete="username"
+              maxlength="24"
+              placeholder="例如 20260001"
+              required
+            >
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              maxlength="72"
+              placeholder="输入登录密码"
+              required
+            >
+          </label>
+          <label class="check-field">
+            <input id="loginRemember" name="remember" type="checkbox" checked>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3.1 3.1 6.5-6.6"></path></svg>
+            </span>
+            <span>记住我</span>
+          </label>
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <button class="primary-button form-submit" type="submit">
+            <span>登录</span>
+          </button>
+        </form>
+
+        <form class="auth-form" id="registerForm" novalidate hidden>
+          <label class="field">
+            <span>用户名</span>
+            <input
+              id="registerUsername"
+              name="username"
+              type="text"
+              autocomplete="nickname"
+              maxlength="20"
+              placeholder="2-20 个字符"
+              required
+            >
+          </label>
+          <label class="field">
+            <span>冬菜号</span>
+            <input
+              id="registerStudentId"
+              name="studentId"
+              type="text"
+              autocomplete="username"
+              maxlength="24"
+              placeholder="4-24 位字母、数字或短横线"
+              required
+            >
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input
+              id="registerPassword"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              maxlength="72"
+              placeholder="至少 8 位，包含字母和数字"
+              required
+            >
+          </label>
+          <label class="check-field">
+            <input id="registerRemember" name="remember" type="checkbox" checked>
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3.1 3.1 6.5-6.6"></path></svg>
+            </span>
+            <span>保持登录</span>
+          </label>
+          <p class="form-error" id="registerError" role="alert" hidden></p>
+          <button class="primary-button form-submit" type="submit">
+            <span>创建账号</span>
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal composer-modal" id="composerDialog" aria-labelledby="composerTitle">
+      <form class="modal-surface composer-surface" id="composerForm" novalidate>
+        <header class="composer-header">
+          <div>
+            <p class="eyebrow">NEW MOMENT</p>
+            <h2 id="composerTitle">分享此刻</h2>
+          </div>
+          <button class="icon-button modal-close" data-close-dialog="composerDialog" type="button" aria-label="关闭">
+            <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+          </button>
+        </header>
+
+        <div class="composer-author">
+          <span class="avatar avatar-small" id="composerAvatar"></span>
+          <div>
+            <strong id="composerUsername"></strong>
+            <span>公开发布</span>
+          </div>
+        </div>
+
+        <input
+          class="title-input"
+          id="postTitle"
+          type="text"
+          maxlength="60"
+          autocomplete="off"
+          placeholder="添加标题（可选）"
+        >
+        <textarea
+          class="post-textarea"
+          id="postBody"
+          maxlength="8000"
+          placeholder="这一刻，想留下些什么？"
+        ></textarea>
+        <div class="textarea-meta">
+          <span id="bodyCounter">0 / 8000</span>
+        </div>
+
+        <div class="composer-images" id="composerImages" hidden></div>
+
+        <p class="form-error composer-error" id="composerError" role="alert" hidden></p>
+
+        <footer class="composer-footer">
+          <div class="composer-tools">
+            <input
+              id="imageInput"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              hidden
+            >
+            <button class="tool-button" id="addImageButton" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg>
+              <span>图片</span>
+            </button>
+            <span class="image-limit" id="imageLimit">0 / 4</span>
+          </div>
+          <button class="primary-button publish-button" id="publishButton" type="submit">
+            <span>发布分享</span>
+            <svg class="icon icon-small" aria-hidden="true"><use href="#icon-send"></use></svg>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox" aria-label="查看图片">
+      <button class="icon-button lightbox-close" data-close-dialog="lightbox" type="button" aria-label="关闭图片">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+      <img id="lightboxImage" alt="">
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<view class="auth-page safe-bottom">
+  <view class="auth-intro">
+    <view class="auth-mark">冬</view>
+    <text class="auth-title">{{mode === 'login' ? '回到冬菜集' : '加入冬菜集'}}</text>
+    <text class="auth-copy">
+      {{mode === 'login' ? '用冬菜号和密码继续参与校园里的此刻。' : '用一个名字，留下你在校园里的声音。'}}
+    </text>
+  </view>
+
+  <view class="auth-panel">
+    <view class="mode-tabs">
+      <button
+        class="mode-tab {{mode === 'login' ? 'is-active' : ''}}"
+        data-mode="login"
+        bindtap="switchMode"
+      >登录</button>
+      <button
+        class="mode-tab {{mode === 'register' ? 'is-active' : ''}}"
+        data-mode="register"
+        bindtap="switchMode"
+      >注册</button>
+    </view>
+
+    <form bindsubmit="submit">
+      <view wx:if="{{mode === 'register'}}" class="field-group">
+        <text class="field-label">用户名</text>
+        <input
+          class="field-input"
+          value="{{registerUsername}}"
+          data-field="registerUsername"
+          bindinput="onInput"
+          maxlength="20"
+          placeholder="页面展示的名字"
+          placeholder-class="field-placeholder"
+        />
+      </view>
+
+      <view class="field-group">
+        <text class="field-label">冬菜号</text>
+        <input
+          class="field-input"
+          value="{{mode === 'login' ? loginStudentId : registerStudentId}}"
+          data-field="{{mode === 'login' ? 'loginStudentId' : 'registerStudentId'}}"
+          bindinput="onInput"
+          maxlength="24"
+          placeholder="用于身份验证"
+          placeholder-class="field-placeholder"
+        />
+      </view>
+
+      <view class="field-group">
+        <text class="field-label">密码</text>
+        <input
+          class="field-input"
+          password
+          value="{{mode === 'login' ? loginPassword : registerPassword}}"
+          data-field="{{mode === 'login' ? 'loginPassword' : 'registerPassword'}}"
+          bindinput="onInput"
+          maxlength="72"
+          confirm-type="done"
+          placeholder="{{mode === 'login' ? '输入密码' : '至少 8 位，包含字母和数字'}}"
+          placeholder-class="field-placeholder"
+        />
+      </view>
+
+      <view class="remember-row">
+        <view class="remember-copy">
+          <text class="remember-title">在这台设备保持登录</text>
+          <text class="remember-note">保存安全 Token，不保存密码</text>
+        </view>
+        <switch
+          checked="{{remember}}"
+          color="#1d6a53"
+          bindchange="onRememberChange"
+        />
+      </view>
+
+      <view class="form-error" wx:if="{{error}}">{{error}}</view>
+
+      <button
+        class="primary-button submit-button"
+        form-type="submit"
+        disabled="{{submitting}}"
+        loading="{{submitting}}"
+      >
+        {{mode === 'login' ? '登录' : '注册并登录'}}
+      </button>
+    </form>
+  </view>
+
+  <text class="security-note">密码仅用于本次验证；持久登录使用可撤销的安全凭证。</text>
+</view>

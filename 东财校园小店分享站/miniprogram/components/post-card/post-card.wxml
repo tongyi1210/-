@@ -1,0 +1,81 @@
+<view class="post-card" wx:if="{{post && post.id}}">
+  <view class="post-header">
+    <avatar user="{{post.author}}" size="medium" />
+    <view class="author-copy">
+      <text class="author-name">{{post.author.username}}</text>
+      <text class="post-time">{{post.timeText}}</text>
+    </view>
+  </view>
+
+  <view class="post-copy" wx:if="{{post.title || post.body}}">
+    <text class="post-title" wx:if="{{post.title}}">{{post.title}}</text>
+    <text class="post-body" wx:if="{{post.body}}" user-select>{{post.body}}</text>
+  </view>
+
+  <view
+    class="post-images {{post.images.length === 1 ? 'post-images--single' : 'post-images--multiple'}}"
+    wx:if="{{post.images.length}}"
+  >
+    <view
+      class="image-frame"
+      wx:for="{{post.images}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="onPreviewImage"
+    >
+      <view class="image-skeleton" wx:if="{{!loadedImages[index]}}"></view>
+      <image
+        class="post-image {{loadedImages[index] ? 'is-loaded' : ''}}"
+        src="{{item.thumbnailUrl}}"
+        mode="aspectFill"
+        lazy-load
+        data-index="{{index}}"
+        bindload="onImageLoad"
+      />
+    </view>
+  </view>
+
+  <view class="post-actions">
+    <button
+      class="action-button {{post.likedByMe ? 'is-liked' : ''}}"
+      hover-class="action-button--pressed"
+      disabled="{{post.liking}}"
+      bindtap="onLike"
+    >
+      <text class="action-icon">{{post.likedByMe ? '♥' : '♡'}}</text>
+      <text>{{post.likeCount || 0}}</text>
+    </button>
+    <button
+      class="action-button"
+      hover-class="action-button--pressed"
+      bindtap="onComment"
+    >
+      <text class="action-icon action-icon--comment">◌</text>
+      <text>{{post.commentCount || 0}}</text>
+    </button>
+  </view>
+
+  <view class="comments-preview" wx:if="{{post.commentsPreview.length}}">
+    <view
+      class="comment-row"
+      wx:for="{{post.commentsPreview}}"
+      wx:key="id"
+    >
+      <avatar user="{{item.author}}" size="small" />
+      <view class="comment-copy">
+        <view class="comment-heading">
+          <text class="comment-author">{{item.author.username}}</text>
+          <text class="comment-time">{{item.timeText}}</text>
+        </view>
+        <text class="comment-body">{{item.body}}</text>
+      </view>
+    </view>
+    <button
+      class="all-comments-button"
+      wx:if="{{!detail && post.commentCount > post.commentsPreview.length}}"
+      bindtap="onComment"
+    >
+      查看全部 {{post.commentCount}} 条评论
+    </button>
+  </view>
+</view>

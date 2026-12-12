@@ -1,0 +1,107 @@
+<view class="compose-page">
+  <view class="compose-header">
+    <avatar wx:if="{{user}}" user="{{user}}" size="medium" />
+    <view class="compose-author">
+      <text class="compose-author-name">{{user ? user.username : '冬菜集'}}</text>
+      <text class="compose-visibility">公开分享</text>
+    </view>
+  </view>
+
+  <view class="editor">
+    <input
+      class="title-input"
+      value="{{title}}"
+      bindinput="onTitleInput"
+      maxlength="60"
+      placeholder="写一个标题（可选）"
+      placeholder-class="editor-placeholder"
+    />
+    <view class="editor-divider"></view>
+    <textarea
+      class="body-input"
+      value="{{body}}"
+      bindinput="onBodyInput"
+      maxlength="8000"
+      auto-height
+      cursor-spacing="120"
+      placeholder="分享一件校园里正在发生的事…"
+      placeholder-class="editor-placeholder"
+    />
+    <view class="body-meta">
+      <text class="image-count">{{previews.length}} / 4 张图片</text>
+      <text class="{{bodyLength > 8000 ? 'counter is-over' : 'counter'}}">{{bodyLength}} / 8000</text>
+    </view>
+  </view>
+
+  <view class="image-section" wx:if="{{previews.length || processingImages}}">
+    <view class="image-grid">
+      <view
+        class="preview-tile"
+        wx:for="{{previews}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="previewSelected"
+      >
+        <image class="preview-image" src="{{item.path}}" mode="aspectFill" />
+        <button
+          class="remove-image"
+          data-index="{{index}}"
+          catchtap="removeImage"
+        >×</button>
+      </view>
+      <view class="processing-tile" wx:if="{{processingImages}}">
+        <view class="processing-ring"></view>
+        <text>正在压缩</text>
+      </view>
+    </view>
+  </view>
+
+  <button
+    class="add-image-button"
+    hover-class="add-image-button--pressed"
+    bindtap="chooseImages"
+    disabled="{{processingImages || previews.length >= 4}}"
+  >
+    <text class="add-image-icon">＋</text>
+    <text>添加图片</text>
+  </button>
+
+  <view class="compose-error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="publish-spacer safe-bottom"></view>
+  <view class="publish-bar safe-bottom">
+    <button
+      class="primary-button"
+      bindtap="publish"
+      loading="{{publishing}}"
+      disabled="{{publishing || processingImages}}"
+    >
+      {{processingImages ? '图片处理中' : publishing ? '正在发布' : '发布分享'}}
+    </button>
+  </view>
+
+  <view
+    class="privacy-mask"
+    wx:if="{{privacyVisible}}"
+    catchtouchmove="noop"
+  >
+    <view class="privacy-dialog">
+      <text class="privacy-title">使用相册与相机</text>
+      <text class="privacy-copy">
+        选择图片前，请阅读并同意《用户隐私保护指引》。图片仅在压缩后上传到冬菜集。
+      </text>
+      <button
+        id="privacy-agree-button"
+        class="privacy-primary"
+        open-type="agreePrivacyAuthorization"
+        bindagreeprivacyauthorization="agreePrivacy"
+      >
+        同意并继续
+      </button>
+      <button class="privacy-secondary" bindtap="cancelPrivacy">暂不使用</button>
+      <button class="privacy-link" bindtap="openPrivacyContract">
+        查看隐私保护指引
+      </button>
+    </view>
+  </view>
+</view>

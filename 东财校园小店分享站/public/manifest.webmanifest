@@ -1,0 +1,17 @@
+{
+  "name": "冬菜集 · 东财校园分享",
+  "short_name": "冬菜集",
+  "description": "东财校园里的实时分享社区",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f5f1",
+  "theme_color": "#f2f5f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
